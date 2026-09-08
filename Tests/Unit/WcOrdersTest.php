@@ -13,6 +13,7 @@ class WcOrdersTest extends TestCase
     protected function setUp(): void
     {
         \Cache::$store = [];
+        \Cache::$ttls = [];
         \Log::$errors = [];
         \WooCommerce::reset();
     }
@@ -75,6 +76,10 @@ class WcOrdersTest extends TestCase
         $this->assertSame(['b@example.org', 'c@example.org'], \WooCommerce::$searched);
         $this->assertSame([2, 1], array_column($orders, 'id'));
         $this->assertSame([], \Cache::$store['wc_orders_c@example.org']);
+
+        // Cached for the same 60 minutes the official module uses.
+        $this->assertInstanceOf(\Carbon\Carbon::class, \Cache::$ttls['wc_orders_b@example.org']);
+        $this->assertEqualsWithDelta(60, now()->diffInMinutes(\Cache::$ttls['wc_orders_b@example.org']), 1);
     }
 
     public function testFetchLogsErrorsAndDoesNotCacheThem()

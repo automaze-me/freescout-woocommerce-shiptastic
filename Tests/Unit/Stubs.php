@@ -8,6 +8,8 @@ if (!class_exists('Cache', false)) {
     class Cache
     {
         public static $store = [];
+        /** @var array key => the ttl handed to put() */
+        public static $ttls = [];
 
         public static function get($key)
         {
@@ -17,11 +19,12 @@ if (!class_exists('Cache', false)) {
         public static function put($key, $value, $ttl = null)
         {
             self::$store[$key] = $value;
+            self::$ttls[$key] = $ttl;
         }
 
         public static function forget($key)
         {
-            unset(self::$store[$key]);
+            unset(self::$store[$key], self::$ttls[$key]);
         }
     }
 }
