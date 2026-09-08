@@ -26,12 +26,17 @@ class WooCommerceShiptasticController extends Controller
         switch ($request->action) {
 
             case 'shipments':
+                if (!\Module::isActive('woocommerce')) {
+                    $response['msg'] = __('Shipments could not be loaded');
+                    break;
+                }
+
                 $mailbox = null;
                 if ($request->mailbox_id) {
                     $mailbox = Mailbox::find($request->mailbox_id);
 
                     if ($mailbox && !$auth_user->can('view', $mailbox)) {
-                        \Log::error('[WooCommerceShiptastic] Inaccessible mailbox: '.$request->mailbox_id);
+                        \Log::error('[WooCommerceShiptastic] Inaccessible mailbox: '.(is_scalar($request->mailbox_id) ? $request->mailbox_id : 'invalid'));
                         $response['msg'] = __('Shipments could not be loaded');
                         break;
                     }
@@ -80,6 +85,7 @@ class WooCommerceShiptasticController extends Controller
      */
     private function authorizedEmails(array $emails, $auth_user)
     {
+        $emails = array_filter($emails, 'is_string');
         $result = [];
 
         foreach ($emails as $email) {
