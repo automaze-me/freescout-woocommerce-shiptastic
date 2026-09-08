@@ -1,0 +1,15 @@
+{
+    "Shipments": "Sendungen",
+    "No shipments found": "Keine Sendungen gefunden",
+    "No shipments": "Keine Sendungen",
+    "Shipments could not be loaded": "Sendungen konnten nicht geladen werden",
+    "Tracking": "Sendungsverfolgung",
+    "Draft": "Entwurf",
+    "Processing": "In Bearbeitung",
+    "Ready for shipping": "Versandbereit",
+    "Shipped": "Versendet",
+    "Delivered": "Zugestellt",
+    "Requested": "Angefordert",
+    "Rejected": "Abgelehnt",
+    "Deleted": "Gelöscht"
+}

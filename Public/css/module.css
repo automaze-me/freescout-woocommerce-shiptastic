@@ -1,0 +1,29 @@
+#wcst-loader {
+    display: none;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+.wcst-loading #wcst-loader {
+    display: block;
+}
+.wcst-loading .wcst-refresh,
+.wcst-loading .wcst-list,
+.wcst-loading .wcst-empty,
+.wcst-loading .wcst-error {
+    display: none;
+}
+.wcst-error {
+    display: none;
+    margin-top: 10px;
+}
+.wcst-list li {
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #E3E8EB;
+}
+.wcst-shipment {
+    margin-top: 2px;
+    padding-left: 8px;
+}
