@@ -11,5 +11,6 @@
     "Delivered": "Zugestellt",
     "Requested": "Angefordert",
     "Rejected": "Abgelehnt",
-    "Deleted": "Gelöscht"
+    "Deleted": "Gelöscht",
+    "Refresh": "Aktualisieren"
 }
