@@ -120,6 +120,23 @@ class ShiptasticApiTest extends TestCase
         $this->assertSame([], \Cache::$store['wcst_shipments_global_1234']);
     }
 
+    public function testFetchUnwrapsShiptasticsWrappedCollectionItems()
+    {
+        // Real Shiptastic responses wrap every shipment in {data, headers, status}.
+        $this->transport(200, json_encode([
+            ['data' => $this->shipment(11), 'headers' => [], 'status' => 200],
+            ['data' => ['no' => 'id'], 'headers' => [], 'status' => 200],
+            $this->shipment(12),
+        ]));
+
+        $result = ShiptasticApi::fetch(1234);
+
+        $this->assertSame('', $result['error']);
+        $this->assertSame([11, 12], array_column($result['shipments'], 'id'));
+        $this->assertSame('11', $result['shipments'][0]['shipment_number']);
+        $this->assertSame([11, 12], array_column(\Cache::$store['wcst_shipments_global_1234'], 'id'));
+    }
+
     public function testFetchTreats404AsErrorAndDoesNotCache()
     {
         $this->transport(404, json_encode(['code' => 'rest_no_route', 'message' => 'No route']));

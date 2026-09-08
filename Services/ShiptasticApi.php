@@ -123,9 +123,19 @@ class ShiptasticApi
             return $result;
         }
 
-        $shipments = array_values(array_filter($decoded, function ($shipment) {
-            return is_array($shipment) && isset($shipment['id']);
-        }));
+        // Shiptastic's collection endpoint returns each shipment wrapped as
+        // {"data": {...}, "headers": [], "status": 200} (a nested
+        // WP_REST_Response serialized inside the list). Unwrap it, but keep
+        // accepting flat shipment objects should upstream ever change that.
+        $shipments = [];
+        foreach ($decoded as $item) {
+            if (is_array($item) && !isset($item['id']) && isset($item['data']) && is_array($item['data'])) {
+                $item = $item['data'];
+            }
+            if (is_array($item) && isset($item['id'])) {
+                $shipments[] = $item;
+            }
+        }
 
         \Cache::put(self::cacheKey($credentials['scope'], $order_id), $shipments, now()->addMinutes(self::CACHE_MINUTES));
         $result['shipments'] = $shipments;
