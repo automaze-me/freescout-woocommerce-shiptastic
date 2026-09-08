@@ -151,4 +151,24 @@ class ShipmentsPanelTest extends TestCase
         $this->assertSame([], $result['groups']);
         $this->assertSame([], $this->requested);
     }
+
+    public function testLoadStopsCallingTheShopAfterATransportFailure()
+    {
+        \Cache::$store['wc_orders_a@example.org'] = [
+            $this->order(1, '2026-01-01'), $this->order(2, '2026-02-01'), $this->order(3, '2026-03-01'),
+        ];
+
+        $requested = &$this->requested;
+        ShiptasticApi::$transport = function ($url) use (&$requested) {
+            $requested[] = $url;
+            throw new \RuntimeException('timeout');
+        };
+
+        $result = ShipmentsPanel::load(['a@example.org']);
+
+        $this->assertTrue($result['groups'][0]['error']);
+        $this->assertTrue($result['groups'][1]['error']);
+        $this->assertTrue($result['groups'][2]['error']);
+        $this->assertCount(1, $this->requested, 'one connect timeout is enough evidence, must not retry every order');
+    }
 }

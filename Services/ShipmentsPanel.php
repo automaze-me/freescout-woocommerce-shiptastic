@@ -51,15 +51,28 @@ class ShipmentsPanel
         }
 
         $groups = [];
+        // One connect timeout is enough evidence the shop is unreachable;
+        // retrying it for every order in the list would push the request
+        // past PHP's execution limit and turn the designed per-order error
+        // lines into a 500.
+        $shop_down = false;
 
         foreach ($orders as $order) {
             $error = false;
             $shipments = ShiptasticApi::cached($order['id'], $mailbox);
 
             if ($shipments === null) {
-                $result = ShiptasticApi::fetch($order['id'], $mailbox);
-                $shipments = $result['shipments'];
-                $error = $result['error'] !== '';
+                if ($shop_down) {
+                    $error = true;
+                    $shipments = [];
+                } else {
+                    $result = ShiptasticApi::fetch($order['id'], $mailbox);
+                    $shipments = $result['shipments'];
+                    $error = $result['error'] !== '';
+                    if (!empty($result['transport'])) {
+                        $shop_down = true;
+                    }
+                }
             }
 
             $groups[] = self::group($order, $shipments, $error, $credentials);

@@ -149,6 +149,7 @@ class ShiptasticApiTest extends TestCase
         $this->assertArrayNotHasKey('wcst_shipments_global_1234', \Cache::$store);
         $this->assertCount(1, \Log::$errors);
         $this->assertStringNotContainsString('consumer_secret=gs', \Log::$errors[0], 'secrets must not be logged');
+        $this->assertFalse($result['transport']);
     }
 
     public function testFetchTreatsGarbageBodyAsError()
@@ -171,6 +172,7 @@ class ShiptasticApiTest extends TestCase
 
         $this->assertSame('timeout', $result['error']);
         $this->assertCount(1, \Log::$errors);
+        $this->assertTrue($result['transport']);
     }
 
     public function testCachedAndForget()

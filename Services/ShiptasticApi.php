@@ -93,19 +93,20 @@ class ShiptasticApi
      * Fetch an order's simple shipments and cache them (empty lists too).
      * Errors are logged and returned, never cached.
      *
-     * @return array ['shipments' => array, 'error' => string]
+     * @return array ['shipments' => array, 'error' => string, 'transport' => bool]
      */
     public static function fetch($order_id, $mailbox = null)
     {
         $order_id = (int) $order_id;
         $credentials = self::credentials($mailbox);
         $url = self::requestUrl($credentials, $order_id);
-        $result = ['shipments' => [], 'error' => ''];
+        $result = ['shipments' => [], 'error' => '', 'transport' => false];
 
         try {
             $http = self::request($url);
         } catch (\Exception $e) {
             $result['error'] = $e->getMessage();
+            $result['transport'] = true;
             \Log::error('[WooCommerceShiptastic] Shipments for order #'.$order_id.': '.$result['error'].' | '.strtok($url, '?'));
 
             return $result;
