@@ -1,14 +1,19 @@
 {
-    "name": "WooCommerceShiptastic",
+    "name": "WooCommerce Shiptastic",
     "alias": "woocommerceshiptastic",
-    "description": "",
-    "version": "1.0.0",
-    "detailsUrl": "",
-    "author": "",
-    "authorUrl": "",
-    "requiredAppVersion": "1.0.2",
-    "license": "AGPL-3.0",
-    "keywords": [],
+    "description": "Shows Shiptastic (Germanized) shipments with status, carrier and tracking link below the WooCommerce module's Recent Orders in the conversation sidebar.",
+    "version": "0.1.0",
+    "author": "Jörn Bungartz - automaze.me",
+    "authorUrl": "https://automaze.me",
+    "detailsUrl": "https://github.com/automaze-me/freescout-woocommerce-shiptastic",
+    "latestVersionUrl": "https://raw.githubusercontent.com/automaze-me/freescout-woocommerce-shiptastic/refs/heads/main/module.json",
+    "latestVersionZipUrl": "https://github.com/automaze-me/freescout-woocommerce-shiptastic/releases/latest/download/WooCommerceShiptastic.zip",
+    "requiredAppVersion": "1.8.215",
+    "requiredModules": {
+        "woocommerce": "1.0.20"
+    },
+    "license": "MIT",
+    "keywords": ["woocommerce", "shiptastic", "germanized", "shipments", "tracking"],
     "active": 0,
     "order": 0,
     "providers": [

@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'name' => 'WooCommerceShiptastic'
+    'name' => 'WooCommerceShiptastic',
 ];
