@@ -13,6 +13,16 @@ class WcOrders
     const CACHE_MINUTES = 60;
 
     /**
+     * The official module defines its own cap on the customer's orders; use
+     * it when present so both modules stay in lockstep, otherwise fall back
+     * to our own constant.
+     */
+    public static function maxOrders()
+    {
+        return defined('\WooCommerce::MAX_ORDERS') ? (int) \WooCommerce::MAX_ORDERS : self::MAX_ORDERS;
+    }
+
+    /**
      * Cache key the official module uses for an email's orders.
      */
     public static function cacheKey($email, $mailbox = null)
@@ -110,6 +120,6 @@ class WcOrders
             return strcmp($b['date_created'] ?? '', $a['date_created'] ?? '');
         });
 
-        return array_slice($merged, 0, self::MAX_ORDERS);
+        return array_slice($merged, 0, self::maxOrders());
     }
 }
