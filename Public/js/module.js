@@ -41,6 +41,11 @@ function wcstLoad(refresh)
                 panel.find('.wcst-error').text(msg).show();
             }
             panel.removeClass('wcst-loading');
-        }, true
+        }, true,
+        function() {
+            // Transport/server failure: leave the panel usable (error line + Refresh).
+            panel.find('.wcst-error').text(Lang.get("messages.ajax_error")).show();
+            panel.removeClass('wcst-loading');
+        }
     );
 }
