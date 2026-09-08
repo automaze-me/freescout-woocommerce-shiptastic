@@ -114,10 +114,17 @@ class ShiptasticApi
 
         $decoded = json_decode($http['body'], true);
 
-        if ($http['status'] != 200 || !is_array($decoded)) {
-            $result['error'] = 'HTTP '.$http['status'];
-            if (is_array($decoded) && !empty($decoded['code'])) {
-                $result['error'] .= ' ('.$decoded['code'].')';
+        // A 200 with a JSON object body (e.g. a REST error payload like
+        // {"code":"rest_forbidden",...}) is not a shipments list and must be
+        // treated as an error, not as "no shipments".
+        if ($http['status'] != 200 || !is_array($decoded) || ($decoded && array_keys($decoded) !== range(0, count($decoded) - 1))) {
+            if ($http['status'] == 200) {
+                $result['error'] = 'invalid response body';
+            } else {
+                $result['error'] = 'HTTP '.$http['status'];
+                if (is_array($decoded) && !empty($decoded['code'])) {
+                    $result['error'] .= ' ('.$decoded['code'].')';
+                }
             }
             \Log::error('[WooCommerceShiptastic] Shipments for order #'.$order_id.' failed: '.$result['error'].' | '.strtok($url, '?'));
 

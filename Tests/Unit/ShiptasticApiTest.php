@@ -159,6 +159,17 @@ class ShiptasticApiTest extends TestCase
         $result = ShiptasticApi::fetch(1234);
 
         $this->assertNotSame('', $result['error']);
+        $this->assertStringContainsString('invalid response body', $result['error']);
+        $this->assertArrayNotHasKey('wcst_shipments_global_1234', \Cache::$store);
+    }
+
+    public function testFetchTreatsObjectBodyAsError()
+    {
+        $this->transport(200, json_encode(['code' => 'rest_forbidden', 'message' => 'x']));
+
+        $result = ShiptasticApi::fetch(1234);
+
+        $this->assertNotSame('', $result['error']);
         $this->assertArrayNotHasKey('wcst_shipments_global_1234', \Cache::$store);
     }
 
