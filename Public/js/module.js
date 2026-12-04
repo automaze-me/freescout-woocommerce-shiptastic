@@ -21,6 +21,18 @@ function initWcShiptastic(customer_emails, load)
     });
 }
 
+/**
+ * FreeScout sizes the conversation page to the sidebar only on page load and
+ * once two seconds later. Anything the sidebar gains after that is cut off
+ * and cannot be scrolled to, so measure again after every change to the panel.
+ */
+function wcstAdjustSidebar()
+{
+    if (typeof(adjustCustomerSidebarHeight) == 'function' && $('#conv-layout-customer').length) {
+        adjustCustomerSidebarHeight();
+    }
+}
+
 function wcstLoad(refresh)
 {
     var panel = $('#wcst-shipments');
@@ -41,11 +53,13 @@ function wcstLoad(refresh)
                 panel.find('.wcst-error').text(msg).show();
             }
             panel.removeClass('wcst-loading');
+            wcstAdjustSidebar();
         }, true,
         function() {
             // Transport/server failure: leave the panel usable (error line + Refresh).
             panel.find('.wcst-error').text(Lang.get("messages.ajax_error")).show();
             panel.removeClass('wcst-loading');
+            wcstAdjustSidebar();
         }
     );
 }
