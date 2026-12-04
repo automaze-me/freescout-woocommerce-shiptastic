@@ -2,7 +2,7 @@
     "name": "WooCommerce Shiptastic",
     "alias": "woocommerceshiptastic",
     "description": "Shows Shiptastic (Germanized) shipments with status, carrier and tracking link below the WooCommerce module's Recent Orders in the conversation sidebar.",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "Jörn Bungartz - automaze.me",
     "authorUrl": "https://automaze.me",
     "detailsUrl": "https://github.com/automaze-me/freescout-woocommerce-shiptastic",
